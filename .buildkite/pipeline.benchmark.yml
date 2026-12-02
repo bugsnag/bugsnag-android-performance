@@ -52,15 +52,3 @@ steps:
           limit: 2
         - exit_status: -1  # Agent was lost
           limit: 2
-
-  - label: "Send results to Datadog"
-    depends_on: "benchmark-tests"
-    timeout_in_minutes: 10
-    plugins:
-      artifacts#v1.9.0:
-        download: "maze_output/metrics.csv"
-    agents:
-      queue: "macos-15"
-    commands:
-      - "bundle install"
-      - "bundle exec benchmarks-to-datadog --csv-file maze_output/metrics.csv"
