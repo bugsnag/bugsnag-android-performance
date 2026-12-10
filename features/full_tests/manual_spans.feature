@@ -33,6 +33,7 @@ Feature: Manual creation of spans
     * a trace resource string attribute "device.model.identifier" exists
     * a trace resource string attribute "device.manufacturer" exists
     * a trace resource string attribute "deployment.environment" exists
+    * a trace resource string attribute "bugsnag.app.platform" equals "android"
     * a trace resource string attribute "bugsnag.app.version_code" equals "1"
     * a trace resource string attribute "service.version" equals "1.0"
     * a trace resource string attribute "service.name" equals "manual.span.service"
