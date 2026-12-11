@@ -18,6 +18,7 @@ public fun createResourceAttributes(configuration: ImmutableConfig): Attributes 
     resourceAttributes["os.type"] = "linux"
     resourceAttributes["os.name"] = "android"
     resourceAttributes["os.version"] = Build.VERSION.RELEASE
+    resourceAttributes["bugsnag.app.platform"] = "android"
     resourceAttributes["bugsnag.device.android_api_version"] = Build.VERSION.SDK_INT.toString()
 
     resourceAttributes["device.model.identifier"] = Build.MODEL
