@@ -1,4 +1,8 @@
 
+## Unreleased
+
+* Added `bugsnag.app.platform` resource attribute. [#559](https://github.com/bugsnag/bugsnag-android-performance/pull/559)
+
 ## 3.1.1 (2026-10-08)
 
 ### Enhancements
@@ -99,7 +103,7 @@
 
 ### Changes
 
-* Set default endpoints based on API key 
+* Set default endpoints based on API key
   [#390](https://github.com/bugsnag/bugsnag-android-performance/pull/390)
 * Introduced `OnSpanStartCallback` as a way to listen-for and modify all spans before they are used
   [#383](https://github.com/bugsnag/bugsnag-android-performance/pull/383)
@@ -339,7 +343,7 @@
 
 ### Enhancements
 
-* Each trace reported will include the current clock-time to allow the server-side to adjust device clocks 
+* Each trace reported will include the current clock-time to allow the server-side to adjust device clocks
   [#126](https://github.com/bugsnag/bugsnag-android-performance/pull/126)
 
 ### Bug fixes
