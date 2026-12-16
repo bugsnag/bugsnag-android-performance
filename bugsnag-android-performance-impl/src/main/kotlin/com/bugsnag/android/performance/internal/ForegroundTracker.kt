@@ -16,7 +16,11 @@ import androidx.annotation.RestrictTo
 public fun isInForeground(application: Application? = null): Boolean? {
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && application != null) {
         try {
-            application.getActivityManager()?.appTasks?.any { it.taskInfo.numActivities > 0 } == true
+            application.getActivityManager()?.appTasks?.any { task ->
+                // taskInfo is annotated @Nullable from API 37; without it we cannot tell
+                val taskInfo = task.taskInfo ?: return null
+                taskInfo.numActivities > 0
+            } == true
         } catch (exc: RuntimeException) {
             null
         }

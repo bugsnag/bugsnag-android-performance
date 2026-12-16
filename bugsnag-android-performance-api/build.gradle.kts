@@ -17,11 +17,14 @@ version = "${project.properties["VERSION_NAME"]}"
 group = "${project.properties["GROUP"]}"
 
 android {
-    compileSdk = 32
+    compileSdk = libs.versions.android.compileSdk.get().toInt()
     namespace = "com.bugsnag.android.performance.shared"
 
     defaultConfig {
         minSdk = 17
+        // AGP 9 defaults minCompileSdk in the AAR metadata to our compileSdk, which would force
+        // every app using the SDK to compile against the same API level; keep the AGP 8 value
+        aarMetadata.minCompileSdk = 1
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles.add(file("consumer-rules.pro"))
     }
@@ -34,6 +37,9 @@ android {
     }
 
     testOptions {
+        // AGP 9 defaults the test targetSdk to compileSdk; keep the AGP 8 default (minSdk)
+        targetSdk = defaultConfig.minSdk
+
         unitTests {
             isIncludeAndroidResources = true
         }
@@ -43,16 +49,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
-
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
 }
 
 project.tasks.withType(KotlinCompile::class.java).configureEach {
     // Workaround for https://youtrack.jetbrains.com/issue/KT-37652
     if (name.endsWith("TestKotlin")) return@configureEach
-    kotlinOptions.freeCompilerArgs += listOf("-Xexplicit-api=strict")
+    compilerOptions.freeCompilerArgs.add("-Xexplicit-api=strict")
 }
 
 dependencies {

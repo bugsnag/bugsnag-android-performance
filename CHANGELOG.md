@@ -1,4 +1,10 @@
 
+## TBD
+
+### Enhancements
+
+* Bump compileSdk to API level 37 (Android 17), and build the SDK with Android Gradle Plugin 9.5 and Gradle 9.6. Apps using the SDK do not need to change their own compileSdk.
+
 ## 3.1.1 (2026-10-08)
 
 ### Enhancements
