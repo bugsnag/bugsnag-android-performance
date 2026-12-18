@@ -272,7 +272,7 @@ class ImmutableConfigTest {
 
         val packageManager =
             mock<PackageManager> { pm ->
-                on { (pm.getPackageInfo(eq(TEST_PACKAGE_NAME), any())) } doReturn packageInfo
+                on { (pm.getPackageInfo(eq(TEST_PACKAGE_NAME), any<Int>())) } doReturn packageInfo
             }
 
         return mock<Application> { ctx ->

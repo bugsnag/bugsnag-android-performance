@@ -1,10 +1,16 @@
 [versions]
-agp = "8.4.2"
+agp = "9.5.3"
+android-compileSdk = "37"
 appcompat = "1.4.2"
 benchmarkPlugin = "1.1.0-beta04"
 detekt = "1.23.8"
 dokka = "1.7.20"
+# kotlin-stdlib version exposed to SDK consumers (kept independent of the compiler/plugin version)
 kotlin = "1.8.0"
+# Kotlin Gradle plugin; AGP 9 requires 2.2.10 or newer
+kotlin-gradle-plugin = "2.2.10"
+# Kotlin language/api version the SDK is compiled for, so consumers are not forced onto a newer Kotlin
+kotlin-lang = "1.8"
 kotlinCoroutines = "1.7.0"
 ktlint = "12.3.0"
 licenseCheck = "0.16.1"
@@ -20,7 +26,8 @@ agp-library = { id = "com.android.library", version.ref = "agp" }
 benchmark = { id = "androidx.benchmark", version.ref = "benchmarkPlugin" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin-gradle-plugin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-gradle-plugin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
 licenseCheck = { id = "com.github.hierynomus.license", version.ref = "licenseCheck" }
 binaryCompatibility = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binaryCompatibilityValidator" }

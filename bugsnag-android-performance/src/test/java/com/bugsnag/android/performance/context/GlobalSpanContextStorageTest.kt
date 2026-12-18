@@ -163,7 +163,7 @@ class GlobalSpanContextStorageTest : AbstractSpanContextStorageTest<GlobalSpanCo
                             if (contexts.size > 5 && iteration % 10 == 0) {
                                 repeat(3) {
                                     if (contexts.isNotEmpty()) {
-                                        storage.detach(contexts.removeLast())
+                                        storage.detach(contexts.removeAt(contexts.lastIndex))
                                     }
                                 }
                             }
