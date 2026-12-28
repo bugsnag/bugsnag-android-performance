@@ -8,7 +8,7 @@ install:
 	@./gradlew -PVERSION_NAME=9.9.9 clean publishToMavenLocal
 
 test-fixture: install
-	@./gradlew -p=features/fixtures/mazeracer assembleRelease -x check
+	@cd features/fixtures/mazeracer && ./gradlew assembleRelease -x check
 	@cp features/fixtures/mazeracer/app/build/outputs/apk/release/app-release.apk build/test-fixture.apk
 
 benchmark-fixture: install

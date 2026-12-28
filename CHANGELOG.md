@@ -1,6 +1,9 @@
 
-## Unreleased
+## TBD
 
+### Enhancements
+
+* Bump compileSdk to API level 37 (Android 17), and build the SDK with Android Gradle Plugin 9.5 and Gradle 9.6. Apps using the SDK do not need to change their own compileSdk.
 * Added `bugsnag.app.platform` resource attribute. [#559](https://github.com/bugsnag/bugsnag-android-performance/pull/559)
 
 ## 3.1.1 (2026-10-08)
